@@ -21,7 +21,7 @@ def jp(s,k,ds,o,t,tk,st,sd,r):
   else:jp(l,k,ds,o&~(1<<m),t&~(1<<m),n,st,sd,r)
  if not y and tk:r.append(st|s<<5|tk<<11)
 def gn(B,W,K,sd):
- u=B if sd==0 else W;t=W if sd==0 else B;o=B|W;r=[];z=range(4);q=range(sd*2,sd*2+2)
+ u,t=[(B,W),(W,B)][sd];o=B|W;r=[];z=range(4);q=range(sd*2,sd*2+2)
  m=u
  while m:
   l=m&-m;s=l.bit_length()-1;m^=l;k=K>>s&1
@@ -42,15 +42,15 @@ def ap(B,W,K,sd,v):
  if K>>f&1:K^=(1<<f)|(1<<t)
  elif v>>10&1:K|=1<<t
  return B,W,K
-def ev(B,W,K,sd,qq):
+def ev(B,W,K,sd):
  mt=ps=n=0
  for m,sg in((B,1),(W,-1)):
   while m:
-   l=m&-m;i=l.bit_length()-1;m^=l;n+=1;j=i if sg>0 else 31-i
+   l=m&-m;i=l.bit_length()-1;m^=l;n+=1;j=(i,31-i)[sg<0]
    if K>>i&1:mt+=sg*KV;ps+=sg*PK[j]
    else:mt+=sg*100;ps+=sg*PM[j]
  s=mt+ps+mt*(24-n)//96
- return(s if sd==0 else -s)+3
+ return(s,-s)[sd]+3
 X=IndexError
 TT={};KL=[0]*512;ND=0;BUD=12e3
 def ng(B,W,K,sd,qq,d,a,b,p):
@@ -59,7 +59,7 @@ def ng(B,W,K,sd,qq,d,a,b,p):
  if qq>39:return 0
  ms=gn(B,W,K,sd)
  if not ms:return-100000+p
- if d<=0 and not ms[0]>>11:return ev(B,W,K,sd,qq)
+ if d<=0 and not ms[0]>>11:return ev(B,W,K,sd)+2*(len(ms)-len(gn(B,W,K,sd^1)))
  ky=B|W<<32|K<<64|sd<<96|qq<<97;e=TT.get(ky);tm=-1
  if e:
   tm=e[3]
